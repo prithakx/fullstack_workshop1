@@ -1,28 +1,44 @@
 <?php
+require_once 'functions.php';
+require_once 'functions.php';
+
 $courses = [
-    [
-      "title"       => "HTML Beginner Guide",
-      "description" => "Learn the basics of HTML and how to create webpages.",
-      "image"       => "html.png",
-      "alt"         => "HTML logo on a dark screen",
-      "category"    => "Web Basics"
-    ],
-    [
-      "title"       => "CSS Beginner Guide",
-      "description" => "Understand how to style and layout webpages using CSS.",
-      "image"       => "css.png",
-      "alt"         => "CSS stylesheet with coloured rules",
-      "category"    => "Styling"
-    ],
-    [
-      "title"       => "JavaScript Beginner Guide",
-      "description" => "Add buttons, effects, and interactivity to your site.",
-      "image"       => "js.png",
-      "alt"         => "JavaScript code open in a code editor",
-      "category"    => "Programming"
+  [
+    "title"       => "HTML Beginner Guide",
+    "description" => "Learn the basics of HTML and how to create webpages.",
+    "image"       => "html.png",
+    "alt"         => "HTML logo on a dark screen",
+    "category"    => [
+      "Level"  => "Beginner",
+      "Length" => 4
     ]
-    ];
-?>  
+  ],
+  [
+    "title"       => "CSS Beginner Guide",
+    "description" => "Understand how to style and layout webpages using CSS.",
+    "image"       => "css.png",
+    "alt"         => "CSS stylesheet with coloured rules",
+    "category"    => [
+      "Level"  => "Beginner",
+      "Length" => 5
+    ]
+  ],
+  [
+    "title"       => "JavaScript Beginner Guide",
+    "description" => "Add buttons, effects, and interactivity to your site.",
+    "image"       => "js.png",
+    "alt"         => "JavaScript code open in a code editor",
+    "category"    => [
+      "Level"  => "Intermediate",
+      "Length" => 6
+    ]
+  ]
+];
+
+$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+$courseSummaries = getCourseSummaries($courses);
+$totalWeeks      = getTotalWeeks($courses);
+?>
 
 <!DOCTYPE html>
 <html>
@@ -48,6 +64,7 @@ $courses = [
 
   <main>
 
+    <!-- Featured Subjects -->
     <section>
       <h2>Featured Subjects</h2>
       <div style="display: flex; gap: 20px; flex-wrap: wrap;">
@@ -82,9 +99,10 @@ $courses = [
           </ul>
         </article>
 
-    </div>
+      </div>
     </section>
 
+    <!-- Study Guides (all courses) -->
     <section id="courses">
       <h2>Study Guides</h2>
       <div class="courses">
@@ -94,17 +112,48 @@ $courses = [
             <h3><?= $course["title"] ?></h3>
             <figure>
               <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <figcaption><?= $course["description"] ?></figcaption>
             </figure>
-            <p><?= $course["description"] ?></p>
-            <span class="category-tag"><?= $course["category"] ?></span>
+            <span class="category-tag"><?= $course["category"]["Level"] ?></span>
           </article>
         <?php endforeach; ?>
 
       </div>
     </section>
 
+    <!-- Beginner Courses (array_filter) -->
+    <section>
+      <h2>Beginner Courses</h2>
+      <div class="courses">
+
+        <?php foreach ($beginnerCourses as $course): ?>
+          <article>
+            <h3><?= $course["title"] ?></h3>
+            <figure>
+              <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+              <figcaption><?= $course["description"] ?></figcaption>
+            </figure>
+            <span class="category-tag"><?= $course["category"]["Level"] ?></span>
+          </article>
+        <?php endforeach; ?>
+
+      </div>
+    </section>
+
+    <!-- Course at a Glance (array_map + array_reduce) -->
+    <section>
+      <h2>Course at a Glance</h2>
+      <ul>
+        <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+        <?php endforeach; ?>
+      </ul>
+      <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
+    </section>
+
     <div class="content">
 
+      <!-- Practice Materials -->
       <section id="resources">
         <h2>Practice Materials</h2>
         <article>
@@ -123,6 +172,7 @@ $courses = [
         </article>
       </section>
 
+      <!-- Study Tips -->
       <aside>
         <h2>Study Tips</h2>
         <ul>
