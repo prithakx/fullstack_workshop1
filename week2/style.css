@@ -104,7 +104,9 @@ footer {
   main {
     padding: 10px;
   }
-} /* Workshop 2 added */
+}
+
+/* Workshop 2 added */
 .category-tag {
   display: inline-block;
   background-color: #0077cc;
